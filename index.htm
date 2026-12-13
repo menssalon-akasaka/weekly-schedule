@@ -90,6 +90,44 @@ tbody td {
   padding: 18px;
   font-size: 13px;
 }
+@media screen and (min-width: 768px) {
+    table {
+        width: 100%;
+        min-width: 1020px;
+    }
+
+    th {
+        font-size: 16px !important;
+        font-weight: 700;
+        padding: 15px 8px;
+    }
+
+    td {
+        font-size: 15px !important;
+        font-weight: 600;
+        height: 145px;
+        min-width: 125px;
+        vertical-align: middle;
+    }
+
+    th:first-child,
+    td:first-child {
+        width: 140px;
+        min-width: 140px;
+        font-size: 16px !important;
+    }
+
+    td:first-child img {
+        width: 100px !important;
+        height: 100px !important;
+        object-fit: cover;
+        border-radius: 4px;
+    }
+
+    td:first-child * {
+        font-size: 16px !important;
+    }
+}
 </style>
 </head>
 <body>

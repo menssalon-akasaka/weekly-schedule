@@ -1,1 +1,220 @@
 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>週間出勤表</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", sans-serif;
+  color: #403a33;
+  background: transparent;
+}
+.schedule {
+  width: 100%;
+  max-height: 650px;
+  overflow: auto;
+  border: 1px solid #ddd5c9;
+}
+table {
+  width: 100%;
+  min-width: 850px;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+th, td {
+  padding: 12px 5px;
+  text-align: center;
+  border-right: 1px solid #e5dfd6;
+  border-bottom: 1px solid #e5dfd6;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #494036;
+  color: white;
+  font-size: 13px;
+}
+th:first-child,
+td:first-child {
+  position: sticky;
+  left: 0;
+  width: 110px;
+}
+thead th:first-child {
+  z-index: 5;
+}
+tbody td:first-child {
+  z-index: 2;
+  background: #f6f2ec;
+}
+tbody td {
+  height: 105px;
+  background: #ffffff;
+  font-size: 12px;
+}
+.photo {
+  width: 76px;
+  height: 76px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 6px;
+}
+.name {
+  font-size: 12px;
+  font-weight: 500;
+}
+.shift {
+  color: #927447;
+  font-weight: bold;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+.today {
+  background: #a38b62 !important;
+}
+.sunday {
+  color: #efb5b5;
+}
+.saturday {
+  color: #b8d3f1;
+}
+#status {
+  text-align: center;
+  padding: 18px;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<div class="schedule">
+  <table>
+    <thead id="dates"></thead>
+    <tbody id="therapists"></tbody>
+  </table>
+</div>
+
+<div id="status">出勤情報を読み込み中</div>
+
+<script>
+function getDates() {
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date());
+
+  const base = new Date(today + "T00:00:00Z");
+  const weekdays = ["日","月","火","水","木","金","土"];
+
+  return Array.from({length: 7}, (_, i) => {
+    const d = new Date(base);
+    d.setUTCDate(d.getUTCDate() + i);
+    return {
+      key: d.toISOString().slice(0, 10),
+      label: `${d.getUTCMonth()+1}/${d.getUTCDate()}（${weekdays[d.getUTCDay()]}）`,
+      weekday: d.getUTCDay()
+    };
+  });
+}
+
+function renderSchedule(people) {
+  const dates = getDates();
+  const head = document.getElementById("dates");
+  const body = document.getElementById("therapists");
+
+  head.replaceChildren();
+  body.replaceChildren();
+
+  const header = document.createElement("tr");
+  const first = document.createElement("th");
+  first.textContent = "THERAPIST";
+  header.appendChild(first);
+
+  dates.forEach((date, index) => {
+    const th = document.createElement("th");
+    th.textContent = date.label;
+
+    if (index === 0) th.classList.add("today");
+    if (date.weekday === 0) th.classList.add("sunday");
+    if (date.weekday === 6) th.classList.add("saturday");
+
+    header.appendChild(th);
+  });
+
+  head.appendChild(header);
+
+  people.forEach(person => {
+    const row = document.createElement("tr");
+    const profile = document.createElement("td");
+
+    if (person.image) {
+      const img = document.createElement("img");
+      img.src = person.image;
+      img.alt = person.name;
+      img.className = "photo";
+      profile.appendChild(img);
+    }
+
+    const name = document.createElement("div");
+    name.className = "name";
+    name.textContent = person.name;
+    profile.appendChild(name);
+    row.appendChild(profile);
+
+    dates.forEach(date => {
+      const cell = document.createElement("td");
+      cell.className = "shift";
+      cell.textContent = person.shifts?.[date.key] || "";
+      row.appendChild(cell);
+    });
+
+    body.appendChild(row);
+  });
+
+  document.getElementById("status").textContent =
+    people.length ? "" : "出勤予定はありません";
+}
+
+async function loadSchedule() {
+  renderSchedule([]);
+
+  try {
+    const response = await fetch(
+      "./schedule.json",
+      {cache: "no-store"}
+    );
+
+    if (!response.ok) {
+      throw new Error("Data unavailable");
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data.therapists)) {
+      throw new Error("Invalid data");
+    }
+
+    renderSchedule(data.therapists);
+
+  } catch (error) {
+    document.getElementById("status").textContent =
+      "現在 出勤情報を準備中です";
+  }
+}
+
+loadSchedule();
+setInterval(loadSchedule, 60000);
+</script>
+
+</body>
+</html>
+

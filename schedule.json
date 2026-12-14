@@ -2,9 +2,7 @@
   "therapists": [
     {
       "url": "https://www.menssalon-akasaka.com/therapistprofiles/%E3%82%81%E3%81%84",
-      "shifts": {
-        "2026-12-21": "12:00-20:00"
-      },
+      "shifts": {},
       "name": "めい",
       "image": "https://static.wixstatic.com/media/458a91_1e4ade7322ff4795bba0044670c8ae17~mv2.jpg"
     },
@@ -46,6 +44,7 @@
     {
       "url": "https://www.menssalon-akasaka.com/therapistprofiles/%E3%81%8B%E3%81%9A%E3%81%BF",
       "shifts": {
+        "2026-12-14": "21:00-翌05:00",
         "2026-12-15": "21:00-翌05:00"
       },
       "name": "かずみ",
@@ -55,8 +54,7 @@
       "url": "https://www.menssalon-akasaka.com/therapistprofiles/%E3%82%8B%E3%81%84",
       "shifts": {
         "2026-12-17": "12:00-20:00",
-        "2026-12-18": "12:00-20:00",
-        "2026-12-21": "12:00-20:00"
+        "2026-12-18": "12:00-20:00"
       },
       "name": "るい",
       "image": "https://static.wixstatic.com/media/458a91_1b76f29f03cc4562b482f5357b714c32~mv2.png"
@@ -64,6 +62,7 @@
     {
       "url": "https://www.menssalon-akasaka.com/therapistprofiles/%E3%81%AF%E3%81%A5%E3%81%8D",
       "shifts": {
+        "2026-12-14": "15:00-20:00",
         "2026-12-15": "12:00-22:00",
         "2026-12-17": "12:00-22:00"
       },
@@ -87,8 +86,9 @@
     {
       "url": "https://www.menssalon-akasaka.com/therapistprofiles/%E3%82%8A%E3%82%8A",
       "shifts": {
-        "2026-12-15": "12:00-20:00",
-        "2026-12-16": "12:00-20:00"
+        "2026-12-14": "12:00-20:00",
+        "2026-12-16": "12:00-20:00",
+        "2026-12-15": "12:00-20:00"
       },
       "name": "りり",
       "image": "https://static.wixstatic.com/media/458a91_c4a331e74463423e9e0e00da279bf92b~mv2.png"
@@ -96,6 +96,7 @@
     {
       "url": "https://www.menssalon-akasaka.com/therapistprofiles/%E3%81%82%E3%82%8A%E3%81%95",
       "shifts": {
+        "2026-12-14": "21:00-翌05:00",
         "2026-12-15": "21:00-翌05:00"
       },
       "name": "ありさ",
@@ -130,8 +131,9 @@
     {
       "url": "https://www.menssalon-akasaka.com/therapistprofiles/%E4%B8%83%E6%B5%B7",
       "shifts": {
-        "2026-12-15": "12:00-20:00",
-        "2026-12-16": "12:00-20:00"
+        "2026-12-14": "12:00-20:00",
+        "2026-12-16": "12:00-20:00",
+        "2026-12-15": "12:00-20:00"
       },
       "name": "七海",
       "image": "https://static.wixstatic.com/media/458a91_8626b985db424b77bd92ad35b7d9e22b~mv2.png"
@@ -145,8 +147,8 @@
     {
       "url": "https://www.menssalon-akasaka.com/therapistprofiles/%E5%A4%A9%E6%B5%B7%E7%B6%BA%E7%BE%85",
       "shifts": {
-        "2026-12-16": "17:00-翌05:00",
-        "2026-12-18": "17:00-翌05:00"
+        "2026-12-18": "17:00-翌05:00",
+        "2026-12-16": "17:00-翌05:00"
       },
       "name": "天海綺羅",
       "image": "https://static.wixstatic.com/media/458a91_bb2802f7a2bd4779a30c7723fe8808a5~mv2.png"

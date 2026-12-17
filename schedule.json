@@ -54,9 +54,9 @@
     {
       "image": "https://static.wixstatic.com/media/458a91_1b76f29f03cc4562b482f5357b714c32~mv2.png",
       "shifts": {
+        "2026-12-17": "12:00-20:00",
         "2026-12-18": "12:00-20:00",
-        "2026-12-21": "12:00-20:00",
-        "2026-12-17": "12:00-20:00"
+        "2026-12-21": "12:00-20:00"
       },
       "url": "https://www.menssalon-akasaka.com/therapistprofiles/%E3%82%8B%E3%81%84",
       "name": "るい"
@@ -98,8 +98,8 @@
     {
       "image": "https://static.wixstatic.com/media/458a91_0128b7c71b0d41678ac58411da5a20f8~mv2.png",
       "shifts": {
-        "2026-12-22": "22:00-翌05:00",
-        "2026-12-18": "21:00-翌05:00"
+        "2026-12-18": "21:00-翌05:00",
+        "2026-12-22": "22:00-翌05:00"
       },
       "url": "https://www.menssalon-akasaka.com/therapistprofiles/%E5%8D%83%E8%BC%9D%E3%81%99%E3%81%84",
       "name": "千輝すい"
